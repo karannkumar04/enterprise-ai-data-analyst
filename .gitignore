@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+frontend/dist/
+storage/raw/*
+storage/cleaned/*
+storage/reports/*
+storage/*.db
+!storage/*/.gitkeep
+# Has its own repository: superstore-powerbi-dashboard
+powerbi/

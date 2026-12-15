@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --page: #f6f8fc; --surface: #ffffff; --sunken: #f1f5fb; --line: #e1e7f0; --line-strong: #c3cddd;
+  --ink: #14203a; --ink-2: #51607a; --ink-3: #66738b;
+  --brand: #2563eb; --brand-strong: #1d4fd0; --brand-soft: #e8effe; --violet: #7c3aed; --violet-soft: #f1ebfe;
+  --good: #0f7a4d; --good-soft: #e3f5ec; --warn: #95560a; --warn-soft: #fdf1dc; --bad: #c02636; --bad-soft: #fdeaec;
+  --series-1: #2563eb; --series-2: #00b894; --series-3: #7c3aed; --series-4: #f2a600; --series-5: #db2777;
+}
+.dark {
+  color-scheme: dark;
+  --page: #0b1223; --surface: #131c31; --sunken: #1a2540; --line: #26334f; --line-strong: #3b4b6d;
+  --ink: #e8edf8; --ink-2: #aab6ce; --ink-3: #8f9db8;
+  --brand: #3b76f0; --brand-strong: #7ba6ff; --brand-soft: #1b2d55; --violet: #b49cff; --violet-soft: #2b2352;
+  --good: #58cf9b; --good-soft: #12372b; --warn: #f0b45c; --warn-soft: #3a2b12; --bad: #ff8f9a; --bad-soft: #421b25;
+  --series-1: #4b8bf5; --series-2: #00a888; --series-3: #9b7bf5; --series-4: #d28e05; --series-5: #e24d8b;
+}
+@theme inline {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+  --color-page: var(--page); --color-surface: var(--surface); --color-sunken: var(--sunken);
+  --color-line: var(--line); --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink); --color-ink-2: var(--ink-2); --color-ink-3: var(--ink-3);
+  --color-brand: var(--brand); --color-brand-strong: var(--brand-strong); --color-brand-soft: var(--brand-soft);
+  --color-violet: var(--violet); --color-violet-soft: var(--violet-soft);
+  --color-good: var(--good); --color-good-soft: var(--good-soft); --color-warn: var(--warn); --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad); --color-bad-soft: var(--bad-soft);
+  --color-navy: #0f1b3d; --color-navy-2: #1b2a55;
+  --animate-rise: rise 0.28s ease-out both;
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+@layer base {
+  body { background: var(--page); color: var(--ink); font-size: 14px; line-height: 1.5; }
+  button:not(:disabled), select, label:has(input[type="checkbox"]), summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; flex: none; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
